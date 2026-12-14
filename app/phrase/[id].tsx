@@ -11,7 +11,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { PhraseWords } from '@/components/PhraseWords';
 import { RelatedPhrases } from '@/components/RelatedPhrases';
 import { ReportPhraseSheet } from '@/components/ReportPhraseSheet';
-import { playPhraseAudio } from '@/services/audio';
+import { playPhraseAudio, speakText } from '@/services/audio';
 import { AdsFeed } from '@/components/AdsFeed';
 import { AD_PLACEMENTS } from '@/constants/ads';
 import { getLanguageByCode, BASE_LANGUAGE_CODE } from '@/types/language';
@@ -59,7 +59,20 @@ export default function PhraseDetailScreen() {
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={[styles.content, { paddingTop: topInset + 12, paddingBottom: Platform.OS === 'web' ? 40 : 28 }]} showsVerticalScrollIndicator={false}>
       <Pressable onPress={() => router.back()} style={styles.back} hitSlop={10} accessibilityRole="button" accessibilityLabel="Go back"><Feather name="arrow-left" size={21} color={colors.foreground} /><Text style={[styles.backText, { color: colors.foreground }]}>Phrasebook</Text></Pressable>
       <View style={[styles.badge, { backgroundColor: colors.secondary }]}><Feather name="bookmark" size={13} color={colors.mutedForeground} /><Text style={[styles.badgeText, { color: colors.mutedForeground }]}>{phrase.category}</Text></View>
-      <Text style={[styles.source, { color: colors.foreground }]}>{phrase.translations[baseLanguage] ?? ''}</Text>
+      <View style={styles.sourceRow}>
+        <Text style={[styles.source, { color: colors.foreground }]}>{englishText}</Text>
+        {!!englishText.trim() && (
+          <Pressable
+            onPress={() => void speakText(englishText)}
+            style={[styles.sourceSpeak, { backgroundColor: colors.secondary }]}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel={`Hear the English pronunciation of ${englishText}`}
+          >
+            <Feather name="volume-2" size={16} color={colors.secondaryForeground} />
+          </Pressable>
+        )}
+      </View>
       <View style={[styles.translationCard, { backgroundColor: colors.primary }]}>
         <Text style={styles.translationLabel}>{targetLabel}</Text>
         <Text style={styles.target}>{translation}</Text>
@@ -127,7 +140,9 @@ const styles = StyleSheet.create({
   backText: { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   badge: { alignSelf: 'flex-start', borderRadius: 11, paddingHorizontal: 10, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 24 },
   badgeText: { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
-  source: { fontFamily: 'Inter_700Bold', fontSize: 30, lineHeight: 37, marginTop: 18 },
+  sourceRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', maxWidth: '100%', gap: 10, marginTop: 18 },
+  source: { flexShrink: 1, fontFamily: 'Inter_700Bold', fontSize: 30, lineHeight: 37 },
+  sourceSpeak: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   translationCard: { borderRadius: 23, padding: 21, marginTop: 20, minHeight: 205 },
   translationLabel: { color: '#fce8df', fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 1.4 },
   target: { color: '#fffdf9', fontFamily: 'Inter_700Bold', fontSize: 30, lineHeight: 39, marginTop: 18 },
