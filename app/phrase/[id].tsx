@@ -44,6 +44,9 @@ export default function PhraseDetailScreen() {
   
   const translation = getTranslation(phrase);
   const audioUrl = getAudioUrl(phrase);
+  // Fall back to speaking the English source text when no recording exists yet.
+  const englishText = phrase.translations[baseLanguage] ?? phrase.translations.en ?? '';
+  const canPlay = !!audioUrl || !!englishText.trim();
   const targetLangInfo = getLanguageByCode(targetLanguage);
   const targetLabel = targetLangInfo?.name.toUpperCase() ?? targetLanguage.toUpperCase();
 
@@ -64,11 +67,11 @@ export default function PhraseDetailScreen() {
         <Text style={styles.pronunciationLabel}>PRONUNCIATION</Text>
         
           <View style={styles.pronunciationRow}>
-            <Pressable onPress={() => audioUrl && void playPhraseAudio(phrase, audioUrl, { language: targetLanguage })} disabled={!audioUrl} style={styles.pronunciationPlay} accessibilityRole="button" accessibilityLabel={audioUrl ? `Listen to pronunciation for ${translation}` : 'Audio not available'}>
-              <Feather name={audioUrl ? 'play' : 'volume-x'} size={16} color={audioUrl ? '#fffdf9' : colors.mutedForeground} />
+            <Pressable onPress={() => canPlay && void playPhraseAudio(phrase, audioUrl, { language: targetLanguage, baseLanguage })} disabled={!canPlay} style={styles.pronunciationPlay} accessibilityRole="button" accessibilityLabel={canPlay ? `Listen to pronunciation for ${translation}` : 'Audio not available'}>
+              <Feather name={canPlay ? 'play' : 'volume-x'} size={16} color={canPlay ? '#fffdf9' : colors.mutedForeground} />
             </Pressable>
             <View style={styles.pronunciationTextWrap}>
-              <Text style={[styles.pronunciation, { color: audioUrl ? '#fffdf9' : colors.mutedForeground }]}>{phrase.pronunciation}</Text>
+              <Text style={[styles.pronunciation, { color: canPlay ? '#fffdf9' : colors.mutedForeground }]}>{phrase.pronunciation}</Text>
             </View>
           </View>
       </View>

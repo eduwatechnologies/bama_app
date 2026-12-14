@@ -1,0 +1,1469 @@
+{
+  "module": {
+    "id": "hausa-grammar",
+    "version": 2,
+    "title": { "en": "Hausa Grammar", "ha": "Nahawun Hausa" },
+    "language": "ha",
+    "reviewStatus": "needs_native_speaker_review",
+    "notes": "Hausa grammar labels (ha fields) and all examples must be checked by a Hausa speaker before release. audio fields are file paths to bundled recordings; null until recorded."
+  },
+  "lessons": [
+    {
+      "id": "hg-01",
+      "order": 1,
+      "title": { "en": "Introduction to Hausa grammar", "ha": "Gabatarwa" },
+      "summary": "A quick tour of how Hausa builds sentences: the subject carries a marker, the verb follows, and word order does the heavy lifting.",
+      "sections": [
+        {
+          "type": "explanation",
+          "text": "Hausa is a Chadic language spoken by tens of millions of people across northern Nigeria and Niger. It has no words for 'the' or 'a'. Instead, word order and small markers attached to the subject show who is doing what and when."
+        },
+        {
+          "type": "explanation",
+          "text": "Most statements follow: [subject + marker] + verb + object + extra detail. Learn the subject markers and you can build hundreds of sentences."
+        },
+        {
+          "type": "tip",
+          "text": "Hausa is written in Boko (Latin letters with a few extras: ɓ, ɗ, ƙ and '). Read every example out loud — sound matters."
+        }
+      ],
+      "examples": [
+        {
+          "id": "hg-01-e1",
+          "ha": "Ni ɗan Najeriya ne.",
+          "en": "I am Nigerian.",
+          "audio": "audio/hg-01-e1.mp3",
+          "breakdown": [
+            { "text": "Ni", "gloss": "I", "role": "subject" },
+            { "text": "ɗan Najeriya", "gloss": "a son of Nigeria / Nigerian", "role": "noun phrase" },
+            { "text": "ne", "gloss": "is", "role": "linking particle" }
+          ]
+        },
+        {
+          "id": "hg-01-e2",
+          "ha": "Hausa yare ne mai ban sha'awa.",
+          "en": "Hausa is an interesting language.",
+          "audio": "audio/hg-01-e2.mp3",
+          "breakdown": [
+            { "text": "Hausa", "gloss": "Hausa", "role": "topic" },
+            { "text": "yare", "gloss": "language", "role": "noun" },
+            { "text": "ne", "gloss": "is", "role": "linking particle (masculine)" },
+            { "text": "mai ban sha'awa", "gloss": "interesting", "role": "descriptor" }
+          ]
+        },
+        {
+          "id": "hg-01-e3",
+          "ha": "Ina jin Hausa kaɗan.",
+          "en": "I understand a little Hausa.",
+          "audio": "audio/hg-01-e3.mp3",
+          "breakdown": [
+            { "text": "Ina", "gloss": "I am (doing)", "role": "subject + ongoing marker" },
+            { "text": "jin", "gloss": "hearing / understanding", "role": "verb" },
+            { "text": "Hausa", "gloss": "Hausa", "role": "object" },
+            { "text": "kaɗan", "gloss": "a little", "role": "adverb" }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hg-01-q1",
+          "type": "multiple_choice",
+          "prompt": "What does the particle 'ne' do in 'Hausa yare ne'?",
+          "options": ["Links two things: 'X is Y'", "Shows past tense", "Makes the word plural"],
+          "answer": "Links two things: 'X is Y'",
+          "explanation": "ne (masculine) and ce (feminine) work like the verb 'to be'."
+        },
+        {
+          "id": "hg-01-q2",
+          "type": "fill_blank",
+          "prompt": "I understand a little Hausa: Ina jin Hausa ___.",
+          "answer": "kaɗan",
+          "acceptedAnswers": ["kaɗan", "kadan"],
+          "explanation": "kaɗan means 'a little'."
+        },
+        {
+          "id": "hg-01-q3",
+          "type": "sentence_order",
+          "prompt": "Build: 'I am Nigerian.'",
+          "tokens": ["ne", "Ni", "ɗan", "Najeriya"],
+          "answer": ["Ni", "ɗan", "Najeriya", "ne"],
+          "explanation": "Subject, then the name, with the linker ne at the end."
+        }
+      ]
+    },
+    {
+      "id": "hg-02",
+      "order": 2,
+      "title": { "en": "Nouns", "ha": "Sunaye" },
+      "summary": "Hausa nouns change shape for 'the' and for plurals. Learn the definite suffix and the common plural patterns.",
+      "sections": [
+        {
+          "type": "explanation",
+          "text": "Hausa has no separate word for 'the'. You attach a suffix to the noun: -n after most nouns, and -r after most feminine nouns ending in -a. So littafi becomes littafin (the book) and mota becomes motar (the car)."
+        },
+        {
+          "type": "table",
+          "columns": ["Singular", "With 'the'", "Meaning"],
+          "rows": [
+            ["littafi", "littafin", "the book"],
+            ["gida", "gidan", "the house"],
+            ["mota", "motar", "the car"],
+            ["riga", "rigar", "the gown"]
+          ]
+        },
+        {
+          "type": "explanation",
+          "text": "Plurals are irregular and are learned with each noun, but many follow patterns: yaro → yara (boys), littafi → littattafai (books), gida → gidaje (houses)."
+        },
+        {
+          "type": "tip",
+          "text": "Learn every new noun together with its plural, just as you would learn a word with its meaning."
+        }
+      ],
+      "examples": [
+        {
+          "id": "hg-02-e1",
+          "ha": "Na karanta littafin.",
+          "en": "I read the book.",
+          "audio": "audio/hg-02-e1.mp3",
+          "breakdown": [
+            { "text": "Na", "gloss": "I (done)", "role": "subject + completed marker" },
+            { "text": "karanta", "gloss": "read", "role": "verb" },
+            { "text": "littafin", "gloss": "the book", "role": "object (definite)" }
+          ]
+        },
+        {
+          "id": "hg-02-e2",
+          "ha": "Yara suna wasa a gida.",
+          "en": "The children are playing at home.",
+          "audio": "audio/hg-02-e2.mp3",
+          "breakdown": [
+            { "text": "Yara", "gloss": "children", "role": "subject" },
+            { "text": "suna", "gloss": "they are (doing)", "role": "subject + ongoing marker" },
+            { "text": "wasa", "gloss": "playing", "role": "verb" },
+            { "text": "a gida", "gloss": "at home", "role": "place" }
+          ]
+        },
+        {
+          "id": "hg-02-e3",
+          "ha": "Motar ta lalace.",
+          "en": "The car broke down.",
+          "audio": "audio/hg-02-e3.mp3",
+          "breakdown": [
+            { "text": "Motar", "gloss": "the car", "role": "subject (definite)" },
+            { "text": "ta", "gloss": "she/it (done)", "role": "subject + completed marker" },
+            { "text": "lalace", "gloss": "broke down", "role": "verb" }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hg-02-q1",
+          "type": "multiple_choice",
+          "prompt": "'the book' in Hausa is...",
+          "options": ["littafin", "littafi", "littattafai"],
+          "answer": "littafin",
+          "explanation": "Add the definite suffix -n: littafi → littafin."
+        },
+        {
+          "id": "hg-02-q2",
+          "type": "fill_blank",
+          "prompt": "'the car': mota → ___",
+          "answer": "motar",
+          "acceptedAnswers": ["motar"],
+          "explanation": "Feminine nouns ending in -a take the -r suffix."
+        },
+        {
+          "id": "hg-02-q3",
+          "type": "multiple_choice",
+          "prompt": "What is the plural of 'yaro' (boy)?",
+          "options": ["yara", "yaro", "yarori"],
+          "answer": "yara",
+          "explanation": "yaro → yara. Plurals are irregular and learned one by one."
+        },
+        {
+          "id": "hg-02-q4",
+          "type": "sentence_order",
+          "prompt": "Build: 'I read the book.'",
+          "tokens": ["littafin", "Na", "karanta"],
+          "answer": ["Na", "karanta", "littafin"],
+          "explanation": "Marker, then verb, then the definite object."
+        }
+      ]
+    },
+    {
+      "id": "hg-03",
+      "order": 3,
+      "title": { "en": "Pronouns", "ha": "Wakilan suna" },
+      "summary": "Hausa has separate words for 'I, you, he, she...' as subjects, as objects, and as possessors. Here are the core sets.",
+      "sections": [
+        {
+          "type": "explanation",
+          "text": "Independent pronouns are used alone or for emphasis: ni (I), kai (you m), ke (you f), shi (he), ita (she), mu (we), ku (you pl), su (they)."
+        },
+        {
+          "type": "table",
+          "columns": ["Person", "Independent", "Done marker", "Object"],
+          "rows": [
+            ["I", "ni", "na", "ni"],
+            ["you (m)", "kai", "ka", "ka"],
+            ["you (f)", "ke", "ki", "ki"],
+            ["he", "shi", "ya", "shi"],
+            ["she", "ita", "ta", "ta"],
+            ["we", "mu", "mun", "mu"],
+            ["they", "su", "sun", "su"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Hausa splits 'you' by gender: kai/ka for a male, ke/ki for a female. This shows up in markers, commands and possession."
+        }
+      ],
+      "examples": [
+        {
+          "id": "hg-03-e1",
+          "ha": "Shi ɗalibi ne.",
+          "en": "He is a student.",
+          "audio": "audio/hg-03-e1.mp3",
+          "breakdown": [
+            { "text": "Shi", "gloss": "he", "role": "independent pronoun" },
+            { "text": "ɗalibi", "gloss": "student", "role": "noun" },
+            { "text": "ne", "gloss": "is", "role": "linking particle (masculine)" }
+          ]
+        },
+        {
+          "id": "hg-03-e2",
+          "ha": "Ita ta gan ni.",
+          "en": "She saw me.",
+          "audio": "audio/hg-03-e2.mp3",
+          "breakdown": [
+            { "text": "Ita", "gloss": "she", "role": "independent pronoun (emphasis)" },
+            { "text": "ta", "gloss": "she (done)", "role": "done marker" },
+            { "text": "gan", "gloss": "saw", "role": "verb" },
+            { "text": "ni", "gloss": "me", "role": "object" }
+          ]
+        },
+        {
+          "id": "hg-03-e3",
+          "ha": "Mu mun gama.",
+          "en": "We have finished.",
+          "audio": "audio/hg-03-e3.mp3",
+          "breakdown": [
+            { "text": "Mu", "gloss": "we", "role": "independent pronoun (emphasis)" },
+            { "text": "mun", "gloss": "we (done)", "role": "done marker" },
+            { "text": "gama", "gloss": "finished", "role": "verb" }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hg-03-q1",
+          "type": "multiple_choice",
+          "prompt": "Which pronoun means 'she'?",
+          "options": ["ita", "shi", "mu"],
+          "answer": "ita",
+          "explanation": "ita = she. shi = he, mu = we."
+        },
+        {
+          "id": "hg-03-q2",
+          "type": "multiple_choice",
+          "prompt": "Complete: ___ ta gan ni (She saw me).",
+          "options": ["Ita", "Shi", "Su"],
+          "answer": "Ita",
+          "explanation": "ta is the done marker for 'she', so the emphasis pronoun is ita."
+        },
+        {
+          "id": "hg-03-q3",
+          "type": "fill_blank",
+          "prompt": "'they (done)', as in 'they came': ___ zo.",
+          "answer": "Sun",
+          "acceptedAnswers": ["Sun", "sun"],
+          "explanation": "The done marker for 'they' is sun."
+        },
+        {
+          "id": "hg-03-q4",
+          "type": "sentence_order",
+          "prompt": "Build: 'We have finished.'",
+          "tokens": ["gama", "Mu", "mun"],
+          "answer": ["Mu", "mun", "gama"],
+          "explanation": "Emphasis pronoun, then the done marker, then the verb."
+        }
+      ]
+    },
+    {
+      "id": "hg-04",
+      "order": 4,
+      "title": { "en": "Verbs", "ha": "Aikatau" },
+      "summary": "Hausa verbs are short and regular in the basic forms. The ending changes with aspect, not with the person.",
+      "sections": [
+        {
+          "type": "explanation",
+          "text": "The verb does not change for 'I / you / he'. The subject marker does that job. The verb's shape depends on the aspect: ci (eat) becomes cin after continuous markers, as in Ina cin."
+        },
+        {
+          "type": "table",
+          "columns": ["Meaning", "Plain (done)", "Continuous (-ing)"],
+          "rows": [
+            ["eat", "ci", "cin"],
+            ["drink", "sha", "shan"],
+            ["come", "zo", "zuwa"],
+            ["go", "je", "tafiya"],
+            ["see", "gani", "ganin"],
+            ["read", "karanta", "karanta"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Learn verbs in pairs: the plain form, and the continuous form that follows Ina / Yana / Suna."
+        }
+      ],
+      "examples": [
+        {
+          "id": "hg-04-e1",
+          "ha": "Ina cin abinci.",
+          "en": "I am eating food.",
+          "audio": "audio/hg-04-e1.mp3",
+          "breakdown": [
+            { "text": "Ina", "gloss": "I am (doing)", "role": "subject + ongoing marker" },
+            { "text": "cin", "gloss": "eating", "role": "verb (continuous form)" },
+            { "text": "abinci", "gloss": "food", "role": "object" }
+          ]
+        },
+        {
+          "id": "hg-04-e2",
+          "ha": "Ya sha ruwa.",
+          "en": "He drank water.",
+          "audio": "audio/hg-04-e2.mp3",
+          "breakdown": [
+            { "text": "Ya", "gloss": "he (done)", "role": "subject + completed marker" },
+            { "text": "sha", "gloss": "drink", "role": "verb (plain form)" },
+            { "text": "ruwa", "gloss": "water", "role": "object" }
+          ]
+        },
+        {
+          "id": "hg-04-e3",
+          "ha": "Muna tafiya kasuwa.",
+          "en": "We are going to the market.",
+          "audio": "audio/hg-04-e3.mp3",
+          "breakdown": [
+            { "text": "Muna", "gloss": "we are (doing)", "role": "subject + ongoing marker" },
+            { "text": "tafiya", "gloss": "going", "role": "verb (continuous form)" },
+            { "text": "kasuwa", "gloss": "market", "role": "destination" }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hg-04-q1",
+          "type": "multiple_choice",
+          "prompt": "Which is the continuous form of 'ci' (eat)?",
+          "options": ["cin", "ci", "cinya"],
+          "answer": "cin",
+          "explanation": "After Ina/Yana/Suna the verb takes its continuous form: ci → cin."
+        },
+        {
+          "id": "hg-04-q2",
+          "type": "fill_blank",
+          "prompt": "He drank water: Ya ___ ruwa.",
+          "answer": "sha",
+          "acceptedAnswers": ["sha"],
+          "explanation": "After the done marker ya, the verb stays plain: sha."
+        },
+        {
+          "id": "hg-04-q3",
+          "type": "multiple_choice",
+          "prompt": "'We are going (to market)' starts with...",
+          "options": ["Muna tafiya", "Mun tafi", "Za mu tafi"],
+          "answer": "Muna tafiya",
+          "explanation": "Continuous is marker + ongoing verb. Mun tafi = we went; Za mu tafi = we will go."
+        },
+        {
+          "id": "hg-04-q4",
+          "type": "sentence_order",
+          "prompt": "Build: 'I am eating food.'",
+          "tokens": ["abinci", "Ina", "cin"],
+          "answer": ["Ina", "cin", "abinci"],
+          "explanation": "Marker, then the continuous verb, then the object."
+        }
+      ]
+    },
+    {
+      "id": "hg-05",
+      "order": 5,
+      "title": { "en": "Sentence construction", "ha": "Gina jimla" },
+      "summary": "Put the pieces together. The normal order is [subject + marker] + verb + object, with time or place last.",
+      "sections": [
+        {
+          "type": "explanation",
+          "text": "Build a sentence in four slots: 1) who + timing marker, 2) the action (verb), 3) the thing acted on (object), 4) extra detail such as place or time."
+        },
+        {
+          "type": "table",
+          "columns": ["Slot", "Example", "Meaning"],
+          "rows": [
+            ["Who + timing", "Yana", "he is (doing)"],
+            ["Action", "shan", "drinking"],
+            ["Object", "ruwa", "water"],
+            ["Extra", "a gida", "at home"],
+            ["Full", "Yana shan ruwa a gida.", "He is drinking water at home."]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "If you can answer 'who? doing what? to what?', you can build any simple Hausa sentence."
+        }
+      ],
+      "examples": [
+        {
+          "id": "hg-05-e1",
+          "ha": "Tana dafa abinci a kicin.",
+          "en": "She is cooking food in the kitchen.",
+          "audio": "audio/hg-05-e1.mp3",
+          "breakdown": [
+            { "text": "Tana", "gloss": "she is (doing)", "role": "subject + ongoing marker" },
+            { "text": "dafa", "gloss": "cooking", "role": "verb" },
+            { "text": "abinci", "gloss": "food", "role": "object" },
+            { "text": "a kicin", "gloss": "in the kitchen", "role": "place" }
+          ]
+        },
+        {
+          "id": "hg-05-e2",
+          "ha": "Muna karanta littafi a makaranta.",
+          "en": "We are reading a book at school.",
+          "audio": "audio/hg-05-e2.mp3",
+          "breakdown": [
+            { "text": "Muna", "gloss": "we are (doing)", "role": "subject + ongoing marker" },
+            { "text": "karanta", "gloss": "reading", "role": "verb" },
+            { "text": "littafi", "gloss": "a book", "role": "object" },
+            { "text": "a makaranta", "gloss": "at school", "role": "place" }
+          ]
+        },
+        {
+          "id": "hg-05-e3",
+          "ha": "Yaro ya ci mangwaro.",
+          "en": "The boy ate a mango.",
+          "audio": "audio/hg-05-e3.mp3",
+          "breakdown": [
+            { "text": "Yaro", "gloss": "boy", "role": "subject" },
+            { "text": "ya", "gloss": "he (done)", "role": "completed marker" },
+            { "text": "ci", "gloss": "eat", "role": "verb" },
+            { "text": "mangwaro", "gloss": "mango", "role": "object" }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hg-05-q1",
+          "type": "sentence_order",
+          "prompt": "Build: 'She is cooking food.'",
+          "tokens": ["abinci", "Tana", "dafa"],
+          "answer": ["Tana", "dafa", "abinci"],
+          "explanation": "Subject + marker, then the verb, then the object."
+        },
+        {
+          "id": "hg-05-q2",
+          "type": "multiple_choice",
+          "prompt": "Which part usually comes LAST in a simple Hausa sentence?",
+          "options": ["Place / time", "Subject", "Verb"],
+          "answer": "Place / time",
+          "explanation": "Extra detail such as where or when goes at the end."
+        },
+        {
+          "id": "hg-05-q3",
+          "type": "fill_blank",
+          "prompt": "We are reading a book: Muna ___ littafi.",
+          "answer": "karanta",
+          "acceptedAnswers": ["karanta"],
+          "explanation": "After the ongoing marker Muna, the verb stays in its -a form: karanta."
+        },
+        {
+          "id": "hg-05-q4",
+          "type": "multiple_choice",
+          "prompt": "The usual word order is...",
+          "options": ["subject → verb → object", "verb → subject → object", "object → subject → verb"],
+          "answer": "subject → verb → object",
+          "explanation": "Hausa follows subject, verb, object, then extra detail."
+        }
+      ]
+    },
+    {
+      "id": "hg-06",
+      "order": 6,
+      "title": { "en": "Tenses and aspects", "ha": "Lokuta" },
+      "summary": "Hausa marks aspect (finished, ongoing, future, habitual) more than 'tense'. Four marker sets cover almost everything.",
+      "sections": [
+        {
+          "type": "explanation",
+          "text": "Instead of past / present / future, Hausa cares about the shape of the action: finished (completive), in progress (continuous), not yet started (future), and repeated (habitual)."
+        },
+        {
+          "type": "table",
+          "columns": ["Person", "Finished", "Ongoing", "Future", "Habit"],
+          "rows": [
+            ["I", "Na", "Ina", "Zan", "Nakan"],
+            ["You (m)", "Ka", "Kana", "Za ka", "Kakan"],
+            ["He", "Ya", "Yana", "Zai", "Yakan"],
+            ["She", "Ta", "Tana", "Za ta", "Takan"],
+            ["We", "Mun", "Muna", "Za mu", "Mukan"],
+            ["They", "Sun", "Suna", "Za su", "Sukan"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "A finished action often maps to the English past ('Na ci' = I ate), but the real time is decided by context."
+        }
+      ],
+      "examples": [
+        {
+          "id": "hg-06-e1",
+          "ha": "Na ci abinci.",
+          "en": "I ate food.",
+          "audio": "audio/hg-06-e1.mp3",
+          "breakdown": [
+            { "text": "Na", "gloss": "I (finished)", "role": "completed marker" },
+            { "text": "ci", "gloss": "eat", "role": "verb" },
+            { "text": "abinci", "gloss": "food", "role": "object" }
+          ]
+        },
+        {
+          "id": "hg-06-e2",
+          "ha": "Zan je kasuwa gobe.",
+          "en": "I will go to the market tomorrow.",
+          "audio": "audio/hg-06-e2.mp3",
+          "breakdown": [
+            { "text": "Zan", "gloss": "I will", "role": "future marker" },
+            { "text": "je", "gloss": "go", "role": "verb" },
+            { "text": "kasuwa", "gloss": "market", "role": "destination" },
+            { "text": "gobe", "gloss": "tomorrow", "role": "time" }
+          ]
+        },
+        {
+          "id": "hg-06-e3",
+          "ha": "Nakan tashi da sassafe.",
+          "en": "I usually get up early.",
+          "audio": "audio/hg-06-e3.mp3",
+          "breakdown": [
+            { "text": "Nakan", "gloss": "I usually", "role": "habitual marker" },
+            { "text": "tashi", "gloss": "get up", "role": "verb" },
+            { "text": "da sassafe", "gloss": "early in the morning", "role": "time" }
+          ]
+        },
+        {
+          "id": "hg-06-e4",
+          "ha": "Suna yin wasa.",
+          "en": "They are playing.",
+          "audio": "audio/hg-06-e4.mp3",
+          "breakdown": [
+            { "text": "Suna", "gloss": "they are (doing)", "role": "ongoing marker" },
+            { "text": "yin", "gloss": "doing", "role": "verb" },
+            { "text": "wasa", "gloss": "playing", "role": "object" }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hg-06-q1",
+          "type": "multiple_choice",
+          "prompt": "'I ate food' is...",
+          "options": ["Na ci abinci.", "Ina cin abinci.", "Zan ci abinci."],
+          "answer": "Na ci abinci.",
+          "explanation": "Na = I (finished). Ina = I am eating, Zan = I will eat."
+        },
+        {
+          "id": "hg-06-q2",
+          "type": "multiple_choice",
+          "prompt": "'Zan' means...",
+          "options": ["I will", "I ate", "I usually"],
+          "answer": "I will",
+          "explanation": "Zan is the future marker for 'I'."
+        },
+        {
+          "id": "hg-06-q3",
+          "type": "fill_blank",
+          "prompt": "They are playing: ___ yin wasa.",
+          "answer": "Suna",
+          "acceptedAnswers": ["Suna", "suna"],
+          "explanation": "Suna is the ongoing marker for 'they'."
+        },
+        {
+          "id": "hg-06-q4",
+          "type": "multiple_choice",
+          "prompt": "Which marker shows a habit (a repeated action)?",
+          "options": ["Nakan", "Ina", "Na"],
+          "answer": "Nakan",
+          "explanation": "Nakan = I usually. Ina is ongoing, Na is finished."
+        }
+      ]
+    },
+    {
+      "id": "hg-07",
+      "order": 7,
+      "title": { "en": "Adjectives", "ha": "Siffofi" },
+      "summary": "Adjectives follow the noun and agree with it. The little -n / -r suffix shows that agreement.",
+      "sections": [
+        {
+          "type": "explanation",
+          "text": "In Hausa the adjective comes after the noun and takes an agreement suffix: -n for masculine, -r for feminine. So babba (big) becomes babban gida (a big house) with a masculine noun, and babbar mota (a big car) with a feminine one."
+        },
+        {
+          "type": "table",
+          "columns": ["Adjective", "With masculine noun", "With feminine noun"],
+          "rows": [
+            ["big", "babban gida (big house)", "babbar mota (big car)"],
+            ["small", "ƙaramin yaro (small boy)", "ƙaramar yarinya (small girl)"],
+            ["new", "sabon littafi (new book)", "sabuwar riga (new gown)"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "If the noun is feminine, the adjective often ends in -r; if masculine, in -n. Listen for that final sound."
+        }
+      ],
+      "examples": [
+        {
+          "id": "hg-07-e1",
+          "ha": "Ina da sabon littafi.",
+          "en": "I have a new book.",
+          "audio": "audio/hg-07-e1.mp3",
+          "breakdown": [
+            { "text": "Ina da", "gloss": "I have", "role": "possession phrase" },
+            { "text": "sabon", "gloss": "new (masculine)", "role": "adjective + agreement" },
+            { "text": "littafi", "gloss": "book", "role": "noun" }
+          ]
+        },
+        {
+          "id": "hg-07-e2",
+          "ha": "Wannan babbar mota ce.",
+          "en": "This is a big car.",
+          "audio": "audio/hg-07-e2.mp3",
+          "breakdown": [
+            { "text": "Wannan", "gloss": "this", "role": "demonstrative" },
+            { "text": "babbar", "gloss": "big (feminine)", "role": "adjective + agreement" },
+            { "text": "mota", "gloss": "car", "role": "noun (feminine)" },
+            { "text": "ce", "gloss": "is", "role": "linking particle (feminine)" }
+          ]
+        },
+        {
+          "id": "hg-07-e3",
+          "ha": "Ƙaramin yaro ne.",
+          "en": "He is a small boy.",
+          "audio": "audio/hg-07-e3.mp3",
+          "breakdown": [
+            { "text": "Ƙaramin", "gloss": "small (masculine)", "role": "adjective + agreement" },
+            { "text": "yaro", "gloss": "boy", "role": "noun (masculine)" },
+            { "text": "ne", "gloss": "is", "role": "linking particle (masculine)" }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hg-07-q1",
+          "type": "multiple_choice",
+          "prompt": "Which is correct with 'mota' (feminine)?",
+          "options": ["babbar mota", "babban mota", "babba mota"],
+          "answer": "babbar mota",
+          "explanation": "Feminine nouns take the -r form of the adjective."
+        },
+        {
+          "id": "hg-07-q2",
+          "type": "fill_blank",
+          "prompt": "a big house: ___ gida",
+          "answer": "babban",
+          "acceptedAnswers": ["babban"],
+          "explanation": "Masculine nouns take the -n form."
+        },
+        {
+          "id": "hg-07-q3",
+          "type": "multiple_choice",
+          "prompt": "In Hausa, the adjective usually comes...",
+          "options": ["after the noun", "before the noun", "at the start of the sentence"],
+          "answer": "after the noun",
+          "explanation": "The adjective follows the noun it describes."
+        },
+        {
+          "id": "hg-07-q4",
+          "type": "sentence_order",
+          "prompt": "Build: 'This is a big car.'",
+          "tokens": ["mota", "Wannan", "babbar", "ce"],
+          "answer": ["Wannan", "babbar", "mota", "ce"],
+          "explanation": "Demonstrative, adjective, noun, then the feminine linker ce."
+        }
+      ]
+    },
+    {
+      "id": "hg-08",
+      "order": 8,
+      "title": { "en": "Adverbs", "ha": "Karin bayani" },
+      "summary": "Adverbs tell you how, when, or where. Some are single words; others are short phrases like 'da sauri' (quickly).",
+      "sections": [
+        {
+          "type": "explanation",
+          "text": "Adverbs usually come after the verb or at the end of the sentence. Common ones: sosai (very), da sauri (quickly), a hankali (slowly), kullum (always), jiya (yesterday), yau (today), gobe (tomorrow), nan (here), can (there)."
+        },
+        {
+          "type": "table",
+          "columns": ["Adverb", "Meaning"],
+          "rows": [
+            ["da sauri", "quickly"],
+            ["a hankali", "slowly"],
+            ["sosai", "very / a lot"],
+            ["kullum", "always"],
+            ["jiya / yau / gobe", "yesterday / today / tomorrow"],
+            ["nan / can", "here / there"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "'da sauri' literally means 'with speed'. Many Hausa adverbs are built as 'da' + a noun."
+        }
+      ],
+      "examples": [
+        {
+          "id": "hg-08-e1",
+          "ha": "Ya gudu da sauri.",
+          "en": "He ran quickly.",
+          "audio": "audio/hg-08-e1.mp3",
+          "breakdown": [
+            { "text": "Ya", "gloss": "he (done)", "role": "completed marker" },
+            { "text": "gudu", "gloss": "run", "role": "verb" },
+            { "text": "da sauri", "gloss": "quickly", "role": "adverb" }
+          ]
+        },
+        {
+          "id": "hg-08-e2",
+          "ha": "Tana magana a hankali.",
+          "en": "She is speaking slowly.",
+          "audio": "audio/hg-08-e2.mp3",
+          "breakdown": [
+            { "text": "Tana", "gloss": "she is (doing)", "role": "ongoing marker" },
+            { "text": "magana", "gloss": "speaking", "role": "verb" },
+            { "text": "a hankali", "gloss": "slowly", "role": "adverb" }
+          ]
+        },
+        {
+          "id": "hg-08-e3",
+          "ha": "Na gan shi jiya.",
+          "en": "I saw him yesterday.",
+          "audio": "audio/hg-08-e3.mp3",
+          "breakdown": [
+            { "text": "Na", "gloss": "I (done)", "role": "completed marker" },
+            { "text": "gan", "gloss": "see", "role": "verb" },
+            { "text": "shi", "gloss": "him", "role": "object" },
+            { "text": "jiya", "gloss": "yesterday", "role": "adverb of time" }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hg-08-q1",
+          "type": "multiple_choice",
+          "prompt": "'da sauri' means...",
+          "options": ["quickly", "slowly", "always"],
+          "answer": "quickly",
+          "explanation": "'da sauri' = with speed, i.e. quickly."
+        },
+        {
+          "id": "hg-08-q2",
+          "type": "fill_blank",
+          "prompt": "She is speaking slowly: Tana magana ___.",
+          "answer": "a hankali",
+          "acceptedAnswers": ["a hankali", "A hankali"],
+          "explanation": "'a hankali' means slowly / gently."
+        },
+        {
+          "id": "hg-08-q3",
+          "type": "multiple_choice",
+          "prompt": "'kullum' means...",
+          "options": ["always", "yesterday", "very"],
+          "answer": "always",
+          "explanation": "kullum = always. jiya = yesterday, sosai = very."
+        },
+        {
+          "id": "hg-08-q4",
+          "type": "sentence_order",
+          "prompt": "Build: 'He ran quickly.'",
+          "tokens": ["da sauri", "Ya", "gudu"],
+          "answer": ["Ya", "gudu", "da sauri"],
+          "explanation": "Marker, verb, then the adverb."
+        }
+      ]
+    },
+    {
+      "id": "hg-09",
+      "order": 9,
+      "title": { "en": "Questions", "ha": "Tambayoyi" },
+      "summary": "Ask questions with words like me, wa, ina and yaushe — and a simple tone change for yes/no questions.",
+      "sections": [
+        {
+          "type": "explanation",
+          "text": "Common question words: me / mene (what), wa / wanene (who), ina (where), yaushe (when), yaya (how), me ya sa (why), nawa (how much / how many)."
+        },
+        {
+          "type": "table",
+          "columns": ["Question word", "Meaning", "Example"],
+          "rows": [
+            ["me / mene", "what", "Me kake so? (What do you want?)"],
+            ["wa / wanene", "who", "Wanene? (Who is it?)"],
+            ["ina", "where", "Ina ka je? (Where did you go?)"],
+            ["yaushe", "when", "Yaushe za ka zo? (When will you come?)"],
+            ["nawa", "how much / many", "Nawa ne? (How much is it?)"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Yes/no questions often change only the tone, or add ne / ce: 'Kana lafiya?' (Are you well?)."
+        }
+      ],
+      "examples": [
+        {
+          "id": "hg-09-e1",
+          "ha": "Me kake so?",
+          "en": "What do you want?",
+          "audio": "audio/hg-09-e1.mp3",
+          "breakdown": [
+            { "text": "Me", "gloss": "what", "role": "question word" },
+            { "text": "kake", "gloss": "you are (doing)", "role": "subject + ongoing marker" },
+            { "text": "so", "gloss": "want", "role": "verb" }
+          ]
+        },
+        {
+          "id": "hg-09-e2",
+          "ha": "Ina ka je?",
+          "en": "Where did you go?",
+          "audio": "audio/hg-09-e2.mp3",
+          "breakdown": [
+            { "text": "Ina", "gloss": "where", "role": "question word" },
+            { "text": "ka", "gloss": "you (done)", "role": "completed marker" },
+            { "text": "je", "gloss": "go", "role": "verb" }
+          ]
+        },
+        {
+          "id": "hg-09-e3",
+          "ha": "Yaushe za ka dawo?",
+          "en": "When will you return?",
+          "audio": "audio/hg-09-e3.mp3",
+          "breakdown": [
+            { "text": "Yaushe", "gloss": "when", "role": "question word" },
+            { "text": "za ka", "gloss": "you will", "role": "future marker" },
+            { "text": "dawo", "gloss": "return", "role": "verb" }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hg-09-q1",
+          "type": "multiple_choice",
+          "prompt": "Which word asks 'where'?",
+          "options": ["ina", "me", "wa"],
+          "answer": "ina",
+          "explanation": "ina = where. me = what, wa = who."
+        },
+        {
+          "id": "hg-09-q2",
+          "type": "multiple_choice",
+          "prompt": "'wa' asks...",
+          "options": ["who", "what", "where"],
+          "answer": "who",
+          "explanation": "wa / wanene = who."
+        },
+        {
+          "id": "hg-09-q3",
+          "type": "fill_blank",
+          "prompt": "When will you come? ___ za ka zo?",
+          "answer": "Yaushe",
+          "acceptedAnswers": ["Yaushe", "yaushe"],
+          "explanation": "yaushe = when."
+        },
+        {
+          "id": "hg-09-q4",
+          "type": "sentence_order",
+          "prompt": "Build: 'Where did you go?'",
+          "tokens": ["je", "Ina", "ka"],
+          "answer": ["Ina", "ka", "je"],
+          "explanation": "Question word, then the marker, then the verb."
+        }
+      ]
+    },
+    {
+      "id": "hg-10",
+      "order": 10,
+      "title": { "en": "Negation", "ha": "Musantawa" },
+      "summary": "Say 'no' with ba ... ba. The exact shape depends on whether the action is finished, ongoing, or future.",
+      "sections": [
+        {
+          "type": "explanation",
+          "text": "Most negatives wrap the subject marker with ba before and ba at the end. The continuous form is the exception: it has no closing ba."
+        },
+        {
+          "type": "table",
+          "columns": ["Type", "Positive", "Negative"],
+          "rows": [
+            ["Finished (I)", "Na tafi.", "Ban tafi ba."],
+            ["Finished (she)", "Ta tafi.", "Ba ta tafi ba."],
+            ["Ongoing", "Ina cin abinci.", "Ba na cin abinci."],
+            ["Future", "Zan zo.", "Ba zan zo ba."],
+            ["Command", "Tafi!", "Kada ka tafi."]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Memorise the common contraction: na + ba = ban. 'Ban gane ba' = I don't understand."
+        }
+      ],
+      "examples": [
+        {
+          "id": "hg-10-e1",
+          "ha": "Ban gane ba.",
+          "en": "I don't understand.",
+          "audio": "audio/hg-10-e1.mp3",
+          "breakdown": [
+            { "text": "Ban", "gloss": "I did not", "role": "negative + person" },
+            { "text": "gane", "gloss": "understand", "role": "verb" },
+            { "text": "ba", "gloss": "(closing negative)", "role": "negative particle" }
+          ]
+        },
+        {
+          "id": "hg-10-e2",
+          "ha": "Ba zan zo ba.",
+          "en": "I will not come.",
+          "audio": "audio/hg-10-e2.mp3",
+          "breakdown": [
+            { "text": "Ba", "gloss": "not", "role": "negative particle" },
+            { "text": "zan", "gloss": "I will", "role": "future marker" },
+            { "text": "zo", "gloss": "come", "role": "verb" },
+            { "text": "ba", "gloss": "(closing negative)", "role": "negative particle" }
+          ]
+        },
+        {
+          "id": "hg-10-e3",
+          "ha": "Ba na cin nama.",
+          "en": "I am not eating meat.",
+          "audio": "audio/hg-10-e3.mp3",
+          "breakdown": [
+            { "text": "Ba na", "gloss": "I am not", "role": "negative + person" },
+            { "text": "cin", "gloss": "eating", "role": "verb" },
+            { "text": "nama", "gloss": "meat", "role": "object" }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hg-10-q1",
+          "type": "multiple_choice",
+          "prompt": "The negative of 'Ta tafi' is...",
+          "options": ["Ba ta tafi ba.", "Ban tafi ba.", "Ba zan tafi ba."],
+          "answer": "Ba ta tafi ba.",
+          "explanation": "Finished negatives use ba ... ba around the person marker."
+        },
+        {
+          "id": "hg-10-q2",
+          "type": "fill_blank",
+          "prompt": "I will not come: Ba zan zo ___.",
+          "answer": "ba",
+          "acceptedAnswers": ["ba", "Ba"],
+          "explanation": "Future negatives close with ba."
+        },
+        {
+          "id": "hg-10-q3",
+          "type": "multiple_choice",
+          "prompt": "'I don't understand' is...",
+          "options": ["Ban gane ba.", "Na gane.", "Ba na gane."],
+          "answer": "Ban gane ba.",
+          "explanation": "Ban ... ba negates a finished action: I did not (get it)."
+        },
+        {
+          "id": "hg-10-q4",
+          "type": "sentence_order",
+          "prompt": "Build: 'I am not eating meat.'",
+          "tokens": ["nama", "Ba", "cin", "na"],
+          "answer": ["Ba", "na", "cin", "nama"],
+          "explanation": "The ongoing negative has no final ba."
+        }
+      ]
+    },
+    {
+      "id": "hg-11",
+      "order": 11,
+      "title": { "en": "Singular and plural", "ha": "Tilo da jam'i" },
+      "summary": "Hausa plurals are irregular. A few endings cover most nouns, but the safest way is to learn each noun with its plural.",
+      "sections": [
+        {
+          "type": "explanation",
+          "text": "Unlike the English -s, Hausa plurals vary. Common endings include -ai (littafi → littattafai), -e (gida → gidaje), -oƙi, -u and -a. Some words change their whole shape, like yaro → yara."
+        },
+        {
+          "type": "table",
+          "columns": ["Singular", "Plural", "Meaning"],
+          "rows": [
+            ["yaro", "yara", "boy / boys"],
+            ["littafi", "littattafai", "book / books"],
+            ["gida", "gidaje", "house / houses"],
+            ["mota", "motoci", "car / cars"],
+            ["doki", "dawakai", "horse / horses"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "'mutum' (person) becomes 'mutane' (people) — an important irregular worth memorising early."
+        }
+      ],
+      "examples": [
+        {
+          "id": "hg-11-e1",
+          "ha": "Yaran suna wasa.",
+          "en": "The children are playing.",
+          "audio": "audio/hg-11-e1.mp3",
+          "breakdown": [
+            { "text": "Yaran", "gloss": "the children", "role": "subject (definite)" },
+            { "text": "suna", "gloss": "they are (doing)", "role": "ongoing marker" },
+            { "text": "wasa", "gloss": "playing", "role": "verb" }
+          ]
+        },
+        {
+          "id": "hg-11-e2",
+          "ha": "Na sayi littattafai biyu.",
+          "en": "I bought two books.",
+          "audio": "audio/hg-11-e2.mp3",
+          "breakdown": [
+            { "text": "Na", "gloss": "I (done)", "role": "completed marker" },
+            { "text": "sayi", "gloss": "buy", "role": "verb" },
+            { "text": "littattafai", "gloss": "books", "role": "object (plural)" },
+            { "text": "biyu", "gloss": "two", "role": "number" }
+          ]
+        },
+        {
+          "id": "hg-11-e3",
+          "ha": "Motoci sun cika hanya.",
+          "en": "Cars filled the road.",
+          "audio": "audio/hg-11-e3.mp3",
+          "breakdown": [
+            { "text": "Motoci", "gloss": "cars", "role": "subject (plural)" },
+            { "text": "sun", "gloss": "they (done)", "role": "completed marker" },
+            { "text": "cika", "gloss": "fill", "role": "verb" },
+            { "text": "hanya", "gloss": "road", "role": "object" }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hg-11-q1",
+          "type": "multiple_choice",
+          "prompt": "The plural of 'gida' is...",
+          "options": ["gidaje", "gidai", "gidas"],
+          "answer": "gidaje",
+          "explanation": "gida → gidaje. Hausa plurals are irregular."
+        },
+        {
+          "id": "hg-11-q2",
+          "type": "multiple_choice",
+          "prompt": "'mutum' (person) becomes...",
+          "options": ["mutane", "mutumai", "mutuma"],
+          "answer": "mutane",
+          "explanation": "mutum → mutane (people)."
+        },
+        {
+          "id": "hg-11-q3",
+          "type": "fill_blank",
+          "prompt": "Plural of 'mota' (car): ___",
+          "answer": "motoci",
+          "acceptedAnswers": ["motoci"],
+          "explanation": "mota → motoci."
+        },
+        {
+          "id": "hg-11-q4",
+          "type": "sentence_order",
+          "prompt": "Build: 'I bought two books.'",
+          "tokens": ["biyu", "Na", "littattafai", "sayi"],
+          "answer": ["Na", "sayi", "littattafai", "biyu"],
+          "explanation": "Marker, verb, plural object, then the number."
+        }
+      ]
+    },
+    {
+      "id": "hg-12",
+      "order": 12,
+      "title": { "en": "Gender and agreement", "ha": "Jinsi da daidaitawa" },
+      "summary": "Hausa nouns are masculine or feminine, and the words around them must agree. The final -n / -r tells you which.",
+      "sections": [
+        {
+          "type": "explanation",
+          "text": "Hausa nouns belong to a gender. Many nouns ending in -a are feminine (mota, hanya, riga); most others are masculine (gida, littafi, yaro). Gender decides the linker (ne / ce), the definite suffix (-n / -r) and the adjective ending."
+        },
+        {
+          "type": "table",
+          "columns": ["Noun", "Gender", "Linker", "'the' form"],
+          "rows": [
+            ["littafi (book)", "masculine", "ne", "littafin"],
+            ["gida (house)", "masculine", "ne", "gidan"],
+            ["mota (car)", "feminine", "ce", "motar"],
+            ["hanya (road)", "feminine", "ce", "hanyar"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "ne goes with masculine nouns and ce with feminine nouns: 'Yaro ne' (it is a boy), 'Yarinya ce' (it is a girl)."
+        }
+      ],
+      "examples": [
+        {
+          "id": "hg-12-e1",
+          "ha": "Wannan littafi ne.",
+          "en": "This is a book.",
+          "audio": "audio/hg-12-e1.mp3",
+          "breakdown": [
+            { "text": "Wannan", "gloss": "this", "role": "demonstrative" },
+            { "text": "littafi", "gloss": "book", "role": "noun (masculine)" },
+            { "text": "ne", "gloss": "is", "role": "linking particle (masculine)" }
+          ]
+        },
+        {
+          "id": "hg-12-e2",
+          "ha": "Wannan mota ce.",
+          "en": "This is a car.",
+          "audio": "audio/hg-12-e2.mp3",
+          "breakdown": [
+            { "text": "Wannan", "gloss": "this", "role": "demonstrative" },
+            { "text": "mota", "gloss": "car", "role": "noun (feminine)" },
+            { "text": "ce", "gloss": "is", "role": "linking particle (feminine)" }
+          ]
+        },
+        {
+          "id": "hg-12-e3",
+          "ha": "Yarinya ce.",
+          "en": "She is a girl.",
+          "audio": "audio/hg-12-e3.mp3",
+          "breakdown": [
+            { "text": "Yarinya", "gloss": "girl", "role": "noun (feminine)" },
+            { "text": "ce", "gloss": "is", "role": "linking particle (feminine)" }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hg-12-q1",
+          "type": "multiple_choice",
+          "prompt": "Which linker goes with 'mota' (feminine)?",
+          "options": ["ce", "ne", "ke"],
+          "answer": "ce",
+          "explanation": "Feminine nouns take ce; masculine nouns take ne."
+        },
+        {
+          "id": "hg-12-q2",
+          "type": "multiple_choice",
+          "prompt": "'This is a book' is...",
+          "options": ["Wannan littafi ne.", "Wannan littafi ce.", "Wannan littafi ke."],
+          "answer": "Wannan littafi ne.",
+          "explanation": "littafi is masculine, so the linker is ne."
+        },
+        {
+          "id": "hg-12-q3",
+          "type": "fill_blank",
+          "prompt": "It is a girl: Yarinya ___.",
+          "answer": "ce",
+          "acceptedAnswers": ["ce", "Ce"],
+          "explanation": "yarinya is feminine, so the linker is ce."
+        },
+        {
+          "id": "hg-12-q4",
+          "type": "multiple_choice",
+          "prompt": "Many nouns ending in -a are...",
+          "options": ["feminine", "masculine", "plural"],
+          "answer": "feminine",
+          "explanation": "Most nouns ending in -a are feminine, though there are exceptions."
+        }
+      ]
+    },
+    {
+      "id": "hg-13",
+      "order": 13,
+      "title": { "en": "Possession", "ha": "Mallaka" },
+      "summary": "Show that something belongs to someone with a possessive suffix: littafina = my book. The suffix matches the owner.",
+      "sections": [
+        {
+          "type": "explanation",
+          "text": "Possessive suffixes attach to the noun: -na (my), -ka (your m), -ki (your f), -sa (his), -ta (her), -mu (our), -ku (your pl), -su (their). A linking -n or -r comes before the suffix."
+        },
+        {
+          "type": "table",
+          "columns": ["Owner", "Suffix", "Example", "Meaning"],
+          "rows": [
+            ["my", "-na", "littafina", "my book"],
+            ["your (m)", "-ka", "littafinka", "your book"],
+            ["his", "-sa", "littafinsa", "his book"],
+            ["her", "-ta", "littafinta", "her book"],
+            ["our", "-mu", "littafinmu", "our book"],
+            ["their", "-su", "littafinsu", "their book"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Note the linking -n-: littafi + n + a = littafina. The link agrees with the noun's gender."
+        }
+      ],
+      "examples": [
+        {
+          "id": "hg-13-e1",
+          "ha": "Littafina ne.",
+          "en": "It is my book.",
+          "audio": "audio/hg-13-e1.mp3",
+          "breakdown": [
+            { "text": "Littafina", "gloss": "my book", "role": "noun + possessive" },
+            { "text": "ne", "gloss": "is", "role": "linking particle (masculine)" }
+          ]
+        },
+        {
+          "id": "hg-13-e2",
+          "ha": "Gidansu yana nan.",
+          "en": "Their house is here.",
+          "audio": "audio/hg-13-e2.mp3",
+          "breakdown": [
+            { "text": "Gidansu", "gloss": "their house", "role": "noun + possessive" },
+            { "text": "yana", "gloss": "it is (located)", "role": "ongoing marker" },
+            { "text": "nan", "gloss": "here", "role": "adverb" }
+          ]
+        },
+        {
+          "id": "hg-13-e3",
+          "ha": "Ina son motarka.",
+          "en": "I like your car.",
+          "audio": "audio/hg-13-e3.mp3",
+          "breakdown": [
+            { "text": "Ina", "gloss": "I am (doing)", "role": "ongoing marker" },
+            { "text": "son", "gloss": "liking", "role": "verb" },
+            { "text": "motarka", "gloss": "your car", "role": "noun + possessive" }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hg-13-q1",
+          "type": "multiple_choice",
+          "prompt": "'my book' is...",
+          "options": ["littafina", "littafinka", "littafinsa"],
+          "answer": "littafina",
+          "explanation": "-na means 'my'; -ka = your, -sa = his."
+        },
+        {
+          "id": "hg-13-q2",
+          "type": "fill_blank",
+          "prompt": "his house: gida → ___",
+          "answer": "gidansa",
+          "acceptedAnswers": ["gidansa"],
+          "explanation": "gida + n + sa = gidansa (his house)."
+        },
+        {
+          "id": "hg-13-q3",
+          "type": "multiple_choice",
+          "prompt": "The suffix -mu means...",
+          "options": ["our", "their", "my"],
+          "answer": "our",
+          "explanation": "-mu = our; -su = their; -na = my."
+        },
+        {
+          "id": "hg-13-q4",
+          "type": "sentence_order",
+          "prompt": "Build: 'I like your car.'",
+          "tokens": ["motarka", "Ina", "son"],
+          "answer": ["Ina", "son", "motarka"],
+          "explanation": "Marker, verb, then the possessed noun."
+        }
+      ]
+    },
+    {
+      "id": "hg-14",
+      "order": 14,
+      "title": { "en": "Conjunctions", "ha": "Mahaɗai" },
+      "summary": "Join ideas with da (and / with), kuma (and / also), amma (but), ko (or) and domin (because).",
+      "sections": [
+        {
+          "type": "explanation",
+          "text": "Common conjunctions: da (and / with), kuma (and / also), amma (but), ko (or), domin / saboda (because), idan (if), sa'annan (then)."
+        },
+        {
+          "type": "table",
+          "columns": ["Conjunction", "Meaning", "Example"],
+          "rows": [
+            ["da", "and / with", "Ni da kai (me and you)"],
+            ["kuma", "and / also", "Ni kuma (me too)"],
+            ["amma", "but", "Yana aiki amma ya gaji (He is working but he is tired)"],
+            ["ko", "or", "Shayi ko kofi? (Tea or coffee?)"],
+            ["domin", "because", "Na zo domin in gan ka (I came because I want to see you)"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "'da' typically joins two nouns ('Ali da Musa' = Ali and Musa). 'kuma' more often joins clauses or adds emphasis."
+        }
+      ],
+      "examples": [
+        {
+          "id": "hg-14-e1",
+          "ha": "Ina son shayi da kofi.",
+          "en": "I like tea and coffee.",
+          "audio": "audio/hg-14-e1.mp3",
+          "breakdown": [
+            { "text": "Ina", "gloss": "I am (doing)", "role": "ongoing marker" },
+            { "text": "son", "gloss": "liking", "role": "verb" },
+            { "text": "shayi", "gloss": "tea", "role": "object" },
+            { "text": "da", "gloss": "and", "role": "conjunction" },
+            { "text": "kofi", "gloss": "coffee", "role": "object" }
+          ]
+        },
+        {
+          "id": "hg-14-e2",
+          "ha": "Yana aiki amma ya gaji.",
+          "en": "He is working but he is tired.",
+          "audio": "audio/hg-14-e2.mp3",
+          "breakdown": [
+            { "text": "Yana", "gloss": "he is (doing)", "role": "ongoing marker" },
+            { "text": "aiki", "gloss": "working", "role": "verb" },
+            { "text": "amma", "gloss": "but", "role": "conjunction" },
+            { "text": "ya", "gloss": "he (done)", "role": "completed marker" },
+            { "text": "gaji", "gloss": "tired", "role": "verb" }
+          ]
+        },
+        {
+          "id": "hg-14-e3",
+          "ha": "Idan za ka zo, ka kira ni.",
+          "en": "If you come, call me.",
+          "audio": "audio/hg-14-e3.mp3",
+          "breakdown": [
+            { "text": "Idan", "gloss": "if", "role": "conjunction" },
+            { "text": "za ka", "gloss": "you will", "role": "future marker" },
+            { "text": "zo", "gloss": "come", "role": "verb" },
+            { "text": "ka kira", "gloss": "call", "role": "command" },
+            { "text": "ni", "gloss": "me", "role": "object" }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hg-14-q1",
+          "type": "multiple_choice",
+          "prompt": "'amma' means...",
+          "options": ["but", "and", "or"],
+          "answer": "but",
+          "explanation": "amma = but. da = and, ko = or."
+        },
+        {
+          "id": "hg-14-q2",
+          "type": "fill_blank",
+          "prompt": "Tea or coffee? Shayi ___ kofi?",
+          "answer": "ko",
+          "acceptedAnswers": ["ko", "Ko"],
+          "explanation": "ko = or."
+        },
+        {
+          "id": "hg-14-q3",
+          "type": "multiple_choice",
+          "prompt": "Which conjunction joins two nouns as 'and'?",
+          "options": ["da", "ko", "amma"],
+          "answer": "da",
+          "explanation": "da joins nouns: Ali da Musa = Ali and Musa."
+        },
+        {
+          "id": "hg-14-q4",
+          "type": "sentence_order",
+          "prompt": "Build: 'I like tea and coffee.'",
+          "tokens": ["kofi", "Ina", "son", "shayi", "da"],
+          "answer": ["Ina", "son", "shayi", "da", "kofi"],
+          "explanation": "Marker, verb, first object, conjunction, second object."
+        }
+      ]
+    },
+    {
+      "id": "hg-15",
+      "order": 15,
+      "title": { "en": "Commands", "ha": "Umarni" },
+      "summary": "Give orders with the plain verb: 'Tafi!' (Go!). Add ki for a female and ku for a group. Say 'don't' with kada.",
+      "sections": [
+        {
+          "type": "explanation",
+          "text": "The simple command uses the plain verb, sometimes with a final vowel. To one person: Tafi! (Go!). To a female: Ki tafi! To a group: Ku tafi!"
+        },
+        {
+          "type": "table",
+          "columns": ["Command", "To one (m)", "To one (f)", "To a group"],
+          "rows": [
+            ["come", "Zo!", "Ki zo!", "Ku zo!"],
+            ["go", "Tafi!", "Ki tafi!", "Ku tafi!"],
+            ["eat", "Ci!", "Ki ci!", "Ku ci!"],
+            ["read", "Karanta!", "Ki karanta!", "Ku karanta!"]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "To say 'don't', use kada: Kada ka tafi (don't go), Kada ki tafi (don't go — to a female), Kada ku tafi (don't go — to a group)."
+        }
+      ],
+      "examples": [
+        {
+          "id": "hg-15-e1",
+          "ha": "Zo nan!",
+          "en": "Come here!",
+          "audio": "audio/hg-15-e1.mp3",
+          "breakdown": [
+            { "text": "Zo", "gloss": "come", "role": "command" },
+            { "text": "nan", "gloss": "here", "role": "adverb" }
+          ]
+        },
+        {
+          "id": "hg-15-e2",
+          "ha": "Ki rufe ƙofa.",
+          "en": "Close the door. (to a female)",
+          "audio": "audio/hg-15-e2.mp3",
+          "breakdown": [
+            { "text": "Ki", "gloss": "you (female / command)", "role": "command marker" },
+            { "text": "rufe", "gloss": "close", "role": "verb" },
+            { "text": "ƙofa", "gloss": "door", "role": "object" }
+          ]
+        },
+        {
+          "id": "hg-15-e3",
+          "ha": "Kada ka manta.",
+          "en": "Don't forget.",
+          "audio": "audio/hg-15-e3.mp3",
+          "breakdown": [
+            { "text": "Kada", "gloss": "don't", "role": "negative command" },
+            { "text": "ka", "gloss": "you", "role": "subject marker" },
+            { "text": "manta", "gloss": "forget", "role": "verb" }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hg-15-q1",
+          "type": "multiple_choice",
+          "prompt": "'Go!' to one person is...",
+          "options": ["Tafi!", "Ki tafi!", "Ku tafi!"],
+          "answer": "Tafi!",
+          "explanation": "Tafi! is the basic command; ki ... for a female, ku ... for a group."
+        },
+        {
+          "id": "hg-15-q2",
+          "type": "multiple_choice",
+          "prompt": "How do you tell a girl 'Don't go'?",
+          "options": ["Kada ki tafi", "Kada ka tafi", "Kada ku tafi"],
+          "answer": "Kada ki tafi",
+          "explanation": "ki is used when speaking to a female."
+        },
+        {
+          "id": "hg-15-q3",
+          "type": "fill_blank",
+          "prompt": "Come here!: ___ nan!",
+          "answer": "Zo",
+          "acceptedAnswers": ["Zo", "zo"],
+          "explanation": "zo = come (command)."
+        },
+        {
+          "id": "hg-15-q4",
+          "type": "sentence_order",
+          "prompt": "Build: 'Don't forget.'",
+          "tokens": ["ka", "Kada", "manta"],
+          "answer": ["Kada", "ka", "manta"],
+          "explanation": "kada comes first, then the subject, then the verb."
+        }
+      ]
+    }
+  ]
+}

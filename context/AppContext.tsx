@@ -234,7 +234,12 @@ export function AppProvider({ children }: PropsWithChildren) {
         }
       }
       const savedVersion = await getLastPersistedContentVersion();
-      const base = Math.max(savedVersion, contentVersion);
+      // If we hold no local content (fresh install, or a cache that was
+      // previously emptied) we must ask for a full sync rather than an
+      // incremental diff against a version whose records we don't actually
+      // have — otherwise the server returns no changes and we stay empty.
+      const hasLocalContent = rawWords.length > 0 || rawPhrases.length > 0;
+      const base = hasLocalContent ? Math.max(savedVersion, contentVersion) : 0;
       const response = await syncContent(id, base);
       // Categories and languages are admin-managed and are NOT part of the
       // versioned content change feed, so they can change without serverVersion

@@ -9,15 +9,18 @@ import { playPhraseAudio } from '@/services/audio';
 
 export function AudioButton({ phrase }: { phrase: Phrase }) {
   const colors = useColors();
-  const { getAudioUrl, targetLanguage } = useApp();
+  const { getAudioUrl, targetLanguage, baseLanguage } = useApp();
   const [isPlaying, setIsPlaying] = useState(false);
   const audioUrl = getAudioUrl(phrase);
+  // No recorded audio? We can still pronounce the English source text via TTS.
+  const englishText = phrase.translations?.[baseLanguage] ?? phrase.translations?.en ?? '';
+  const canPlay = !!audioUrl || !!englishText.trim();
 
   const handlePress = async () => {
-    if (isPlaying || !audioUrl) return;
+    if (isPlaying || !canPlay) return;
     setIsPlaying(true);
     try {
-      await playPhraseAudio(phrase, audioUrl, { language: targetLanguage });
+      await playPhraseAudio(phrase, audioUrl, { language: targetLanguage, baseLanguage });
     } finally {
       setIsPlaying(false);
     }
@@ -27,17 +30,17 @@ export function AudioButton({ phrase }: { phrase: Phrase }) {
     <Pressable
       testID={`detail-audio-${phrase.id}`}
       onPress={handlePress}
-      disabled={isPlaying || !audioUrl}
+      disabled={isPlaying || !canPlay}
       style={({ pressed }) => [
         styles.button,
         { backgroundColor: colors.primary },
         isPlaying && styles.playing,
         pressed && styles.pressed,
-        !audioUrl && styles.disabled,
+        !canPlay && styles.disabled,
       ]}
       accessibilityRole="button"
-      accessibilityLabel={isPlaying ? 'Playing' : audioUrl ? 'Listen' : 'Audio not available'}
-      accessibilityState={{ busy: isPlaying, disabled: !audioUrl }}
+      accessibilityLabel={isPlaying ? 'Playing' : canPlay ? 'Listen' : 'Audio not available'}
+      accessibilityState={{ busy: isPlaying, disabled: !canPlay }}
     >
       <Feather
         name={isPlaying ? 'pause-circle' : 'volume-2'}
@@ -45,7 +48,7 @@ export function AudioButton({ phrase }: { phrase: Phrase }) {
         color={colors.primaryForeground}
       />
       <Text style={[styles.label, { color: colors.primaryForeground }]}>
-        {isPlaying ? 'Playing' : audioUrl ? 'Listen' : 'No Audio'}
+        {isPlaying ? 'Playing' : canPlay ? 'Listen' : 'No Audio'}
       </Text>
     </Pressable>
   );

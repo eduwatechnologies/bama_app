@@ -67,6 +67,8 @@ export default function HomeScreen() {
   const dailyBaseText = dailyWord ? dailyWord.translations[baseLanguage] ?? '' : '';
   const dailyPronunciation = dailyWord?.pronunciation ?? '';
   const dailyAudioUrl = dailyWord ? getAudioUrl(dailyWord) : null;
+  // Even without a recording we can pronounce the English source text via TTS.
+  const dailyCanPlay = !!dailyAudioUrl || !!dailyBaseText.trim();
   // Example sentences live on the raw word records, keyed by language.
   const dailyExample = useMemo(() => {
     if (!dailyWord) return '';
@@ -102,11 +104,11 @@ export default function HomeScreen() {
     if (!dailyWord || isPlayingWord) return;
     setIsPlayingWord(true);
     try {
-      await playPhraseAudio(dailyWord, dailyAudioUrl, { language: targetLanguage });
+      await playPhraseAudio(dailyWord, dailyAudioUrl, { language: targetLanguage, baseLanguage });
     } finally {
       setIsPlayingWord(false);
     }
-  }, [dailyWord, dailyAudioUrl, isPlayingWord, targetLanguage]);
+  }, [dailyWord, dailyAudioUrl, isPlayingWord, targetLanguage, baseLanguage]);
 
   // Quick translate follows the learning language chosen in settings.
   const targetLangInfo = useMemo(
@@ -144,7 +146,7 @@ export default function HomeScreen() {
               style={styles.heroWatermark}
             />
 
-            <View style={styles.heroStrip}>
+            {/* <View style={styles.heroStrip}>
               <View style={styles.heroStripStats}>
                 {hasProgress ? (
                   <>
@@ -177,7 +179,7 @@ export default function HomeScreen() {
                 <Text style={[styles.heroStripLinkText, { color: colors.primaryForeground }]}>Practice</Text>
                 <Feather name="arrow-right" size={13} color={colors.primaryForeground} />
               </Pressable>
-            </View>
+            </View> */}
 
             <View style={styles.heroTopRow}>
               <View style={styles.heroBadgeGroup}>
@@ -215,16 +217,16 @@ export default function HomeScreen() {
             <View style={styles.heroActions}>
               <Pressable
                 onPress={handlePlayDailyWord}
-                disabled={isPlayingWord || !dailyAudioUrl}
+                disabled={isPlayingWord || !dailyCanPlay}
                 style={({ pressed }) => [
                   styles.heroListen,
                   { backgroundColor: colors.primaryForeground },
                   (pressed || isPlayingWord) && styles.pressed,
-                  !dailyAudioUrl && styles.disabled,
+                  !dailyCanPlay && styles.disabled,
                 ]}
                 accessibilityRole="button"
-                accessibilityLabel={dailyAudioUrl ? 'Listen to today’s word' : 'Audio not available yet'}
-                accessibilityState={{ busy: isPlayingWord, disabled: !dailyAudioUrl }}
+                accessibilityLabel={dailyCanPlay ? 'Listen to today’s word' : 'Audio not available yet'}
+                accessibilityState={{ busy: isPlayingWord, disabled: !dailyCanPlay }}
               >
                 <Feather
                   name={isPlayingWord ? 'pause-circle' : 'volume-2'}
@@ -232,7 +234,7 @@ export default function HomeScreen() {
                   color={colors.primary}
                 />
                 <Text style={[styles.heroListenText, { color: colors.primary }]}>
-                  {isPlayingWord ? 'Playing' : dailyAudioUrl ? 'Listen' : 'No audio yet'}
+                  {isPlayingWord ? 'Playing' : dailyCanPlay ? 'Listen' : 'No audio yet'}
                 </Text>
               </Pressable>
 

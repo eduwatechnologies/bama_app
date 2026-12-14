@@ -128,6 +128,8 @@ export default function LearnScreen() {
   const baseText = dailyWord ? dailyWord.translations[baseLanguage] ?? '' : '';
   const pronunciation = dailyWord?.pronunciation ?? '';
   const audioUrl = dailyWord ? getAudioUrl(dailyWord) : null;
+  // Even without a recording we can pronounce the English source text via TTS.
+  const canPlay = !!audioUrl || !!baseText.trim();
   const example = useMemo(() => {
     if (!dailyWord) return '';
     const raw = rawWords.find((word) => word._id === dailyWord.id);
@@ -143,14 +145,14 @@ export default function LearnScreen() {
   const isLoading = !isReady || (phrases.length === 0 && isSyncing);
 
   const handlePlay = useCallback(async () => {
-    if (!dailyWord || isPlaying) return;
+    if (!dailyWord || isPlaying || !canPlay) return;
     setIsPlaying(true);
     try {
-      await playPhraseAudio(dailyWord, audioUrl, { language: targetLanguage });
+      await playPhraseAudio(dailyWord, audioUrl, { language: targetLanguage, baseLanguage });
     } finally {
       setIsPlaying(false);
     }
-  }, [dailyWord, audioUrl, isPlaying, targetLanguage]);
+  }, [dailyWord, audioUrl, isPlaying, targetLanguage, baseLanguage, canPlay]);
 
   const handleMarkLearned = useCallback(async () => {
     if (!dailyWord || learnedToday || isMarking) return;
@@ -261,20 +263,20 @@ export default function LearnScreen() {
 
           <Pressable
             onPress={handlePlay}
-            disabled={isPlaying || !audioUrl}
+            disabled={isPlaying || !canPlay}
             style={({ pressed }) => [
               styles.listenButton,
               { backgroundColor: colors.secondary },
-              (isPlaying || !audioUrl) && styles.disabled,
+              (isPlaying || !canPlay) && styles.disabled,
               pressed && styles.pressed,
             ]}
             accessibilityRole="button"
-            accessibilityLabel={audioUrl ? 'Listen to today’s word' : 'Audio not available'}
-            accessibilityState={{ busy: isPlaying, disabled: !audioUrl }}
+            accessibilityLabel={canPlay ? 'Listen to today’s word' : 'Audio not available'}
+            accessibilityState={{ busy: isPlaying, disabled: !canPlay }}
           >
             <Feather name={isPlaying ? 'pause-circle' : 'volume-2'} size={17} color={colors.secondaryForeground} />
             <Text style={[styles.listenText, { color: colors.secondaryForeground }]}>
-              {isPlaying ? 'Playing' : audioUrl ? 'Listen' : 'No audio yet'}
+              {isPlaying ? 'Playing' : canPlay ? 'Listen' : 'No audio yet'}
             </Text>
           </Pressable>
 
@@ -458,12 +460,13 @@ function ReviewRow({ word, isLast }: { word: Phrase; isLast: boolean }) {
   const targetText = getTranslation(word);
   const baseText = word.translations[baseLanguage] ?? '';
   const audioUrl = getAudioUrl(word);
+  const canPlay = !!audioUrl || !!baseText.trim();
 
   const handlePlay = async () => {
-    if (isPlaying || !audioUrl) return;
+    if (isPlaying || !canPlay) return;
     setIsPlaying(true);
     try {
-      await playPhraseAudio(word, audioUrl, { language: targetLanguage });
+      await playPhraseAudio(word, audioUrl, { language: targetLanguage, baseLanguage });
     } finally {
       setIsPlaying(false);
     }
@@ -483,16 +486,16 @@ function ReviewRow({ word, isLast }: { word: Phrase; isLast: boolean }) {
       </View>
       <Pressable
         onPress={handlePlay}
-        disabled={isPlaying || !audioUrl}
+        disabled={isPlaying || !canPlay}
         style={({ pressed }) => [
           styles.reviewListen,
           { backgroundColor: colors.secondary },
-          (isPlaying || !audioUrl) && styles.disabled,
+          (isPlaying || !canPlay) && styles.disabled,
           pressed && styles.pressed,
         ]}
         hitSlop={6}
         accessibilityRole="button"
-        accessibilityLabel={audioUrl ? `Listen to ${targetText}` : 'Audio not available'}
+        accessibilityLabel={canPlay ? `Listen to ${targetText}` : 'Audio not available'}
       >
         <Feather name={isPlaying ? 'pause-circle' : 'volume-2'} size={16} color={colors.secondaryForeground} />
       </Pressable>

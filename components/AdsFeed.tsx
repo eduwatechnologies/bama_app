@@ -21,8 +21,8 @@ export function AdsFeed({ placement, limit = 3 }: AdsFeedProps) {
   });
 
   // One impression per served ad, deduped per session inside the tracker.
-  // Only personal ads are real creatives — the Google card is a placeholder
-  // until an ad SDK is integrated, so it must not inflate impressions.
+  // Google ads report their own impressions through the AdMob SDK, so only
+  // personal creatives are tracked here.
   useEffect(() => {
     if (!data?.length) return;
     for (const ad of data) {

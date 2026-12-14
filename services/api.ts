@@ -2,8 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
-export const API_BASE_URL = 'https://bama-server-9d2g.onrender.com/api/v1';
-// export const API_BASE_URL = 'http://10.29.217.90:4000/api/v1';
+// export const API_BASE_URL = 'https://bama-server-9d2g.onrender.com/api/v1';
+export const API_BASE_URL = 'http://10.255.140.90:4000/api/v1';
 
 
 

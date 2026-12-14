@@ -20,12 +20,15 @@ export function PhraseCard({ phrase, onPress, compact = false, horizontal = fals
   const favorite = isFavorite(phrase.id);
   const translation = getTranslation(phrase);
   const audioUrl = getAudioUrl(phrase);
+  // No recorded audio? Fall back to speaking the English source text.
+  const englishText = phrase.translations[baseLanguage] ?? phrase.translations.en ?? '';
+  const canPlay = !!audioUrl || !!englishText.trim();
 
   const handleAudioPress = async () => {
-    if (isPlaying) return;
+    if (isPlaying || !canPlay) return;
     setIsPlaying(true);
     try {
-      await playPhraseAudio(phrase, audioUrl, { language: targetLanguage });
+      await playPhraseAudio(phrase, audioUrl, { language: targetLanguage, baseLanguage });
     } finally {
       setIsPlaying(false);
     }
@@ -58,18 +61,18 @@ export function PhraseCard({ phrase, onPress, compact = false, horizontal = fals
           <Pressable
             testID={`audio-${phrase.id}`}
             onPress={handleAudioPress}
-            disabled={isPlaying || !audioUrl}
+            disabled={isPlaying || !canPlay}
             style={({ pressed }) => [
               styles.iconButton,
               { backgroundColor: colors.secondary },
               isPlaying && styles.playing,
               pressed && styles.pressed,
-              !audioUrl && styles.disabled,
+              !canPlay && styles.disabled,
             ]}
             hitSlop={6}
             accessibilityRole="button"
-            accessibilityLabel={isPlaying ? `Playing ${translation}` : audioUrl ? `Listen to ${translation}` : 'Audio not available'}
-            accessibilityState={{ busy: isPlaying, disabled: !audioUrl }}
+            accessibilityLabel={isPlaying ? `Playing ${translation}` : canPlay ? `Listen to ${translation}` : 'Audio not available'}
+            accessibilityState={{ busy: isPlaying, disabled: !canPlay }}
           >
             <Feather
               name={isPlaying ? 'pause-circle' : 'volume-2'}

@@ -78,6 +78,7 @@ export function DailyWordShareCard({
   const baseText = word.translations[baseLanguage] ?? '';
   const pronunciation = word.pronunciation ?? '';
   const audioUrl = getAudioUrl(word);
+  const canPlay = !!audioUrl || !!baseText.trim();
   const headline = targetText || baseText;
   const showMeaning = !!targetText && !!baseText;
   // The pronunciation field falls back to the translation, so only show it when
@@ -95,14 +96,14 @@ export function DailyWordShareCard({
   }, [isSaving, isControlled, onClose]);
 
   const handleListen = useCallback(async () => {
-    if (isPlaying) return;
+    if (isPlaying || !canPlay) return;
     setIsPlaying(true);
     try {
-      await playPhraseAudio(word, audioUrl, { language: targetLanguage });
+      await playPhraseAudio(word, audioUrl, { language: targetLanguage, baseLanguage });
     } finally {
       setIsPlaying(false);
     }
-  }, [isPlaying, word, audioUrl, targetLanguage]);
+  }, [isPlaying, word, audioUrl, targetLanguage, baseLanguage, canPlay]);
 
   const handleSave = useCallback(async () => {
     if (isSaving) return;
@@ -263,17 +264,17 @@ export function DailyWordShareCard({
               <View style={styles.actions}>
                 <Pressable
                   onPress={handleListen}
-                  disabled={isPlaying || !audioUrl}
+                  disabled={isPlaying || !canPlay}
                   style={({ pressed }) => [
                     styles.action,
                     styles.listenAction,
                     { backgroundColor: colors.accent },
                     (pressed || isPlaying) && styles.pressed,
-                    !audioUrl && styles.disabled,
+                    !canPlay && styles.disabled,
                   ]}
                   accessibilityRole="button"
-                  accessibilityLabel={audioUrl ? 'Listen to today’s word' : 'Audio not available yet'}
-                  accessibilityState={{ busy: isPlaying, disabled: !audioUrl }}
+                  accessibilityLabel={canPlay ? 'Listen to today’s word' : 'Audio not available yet'}
+                  accessibilityState={{ busy: isPlaying, disabled: !canPlay }}
                 >
                   <Feather
                     name={isPlaying ? 'pause-circle' : 'volume-2'}
@@ -281,7 +282,7 @@ export function DailyWordShareCard({
                     color={colors.accentForeground}
                   />
                   <Text style={[styles.actionText, { color: colors.accentForeground }]}>
-                    {isPlaying ? 'Playing' : audioUrl ? 'Listen' : 'No audio'}
+                    {isPlaying ? 'Playing' : canPlay ? 'Listen' : 'No audio'}
                   </Text>
                 </Pressable>
 

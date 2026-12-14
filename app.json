@@ -50,6 +50,12 @@
           "savePhotosPermission": "Allow Bama to save the word card to your gallery.",
           "granularPermissions": []
         }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-1170195043716614~7616213550"
+        }
       ]
     ],
     "experiments": {

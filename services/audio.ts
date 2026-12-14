@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Alert, Platform } from 'react-native';
 import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
+import * as Speech from 'expo-speech';
 import { Phrase } from '@/types/phrase';
 import type { UserRecording } from '@/context/AppContext';
 import type { AlertOptions } from '@/components/AlertDialog';
@@ -226,8 +227,32 @@ export async function playAudioUrl(uri: string): Promise<boolean> {
   }
 }
 
-export async function playPhraseAudio(phrase: Phrase, audioUrl?: string | null, options: { language?: string } = {}): Promise<boolean> {
+/**
+ * Speaks text aloud with the device's built-in text-to-speech engine. Used to
+ * give the English (base language) words a pronunciation even when no recorded
+ * audio has been attached. Works offline and needs no audio files.
+ */
+export async function speakText(text: string, language = 'en-US'): Promise<boolean> {
+  const value = text.trim();
+  if (!value) return false;
+  try {
+    await Speech.stop();
+    return await new Promise<boolean>((resolve) => {
+      Speech.speak(value, {
+        language,
+        onDone: () => resolve(true),
+        onStopped: () => resolve(true),
+        onError: () => resolve(false),
+      });
+    });
+  } catch {
+    return false;
+  }
+}
+
+export async function playPhraseAudio(phrase: Phrase, audioUrl?: string | null, options: { language?: string; baseLanguage?: string } = {}): Promise<boolean> {
   const language = options.language ?? '';
+  const baseLanguage = options.baseLanguage ?? 'en';
   const userUri = userRecordingUri(phrase.id);
   if (userUri) {
     try {
@@ -238,6 +263,12 @@ export async function playPhraseAudio(phrase: Phrase, audioUrl?: string | null, 
   }
 
   if (!audioUrl) {
+    // No recorded audio for this phrase yet — pronounce the English source text
+    // with the OS text-to-speech engine instead of showing an error.
+    const englishText = phrase.translations?.[baseLanguage] ?? phrase.translations?.en ?? '';
+    if (englishText.trim()) {
+      return speakText(englishText);
+    }
     alertNativeOrCustom(
       'info',
       'Native audio coming soon',

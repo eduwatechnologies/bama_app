@@ -23,6 +23,10 @@ function NativeTabLayout() {
         <Icon sf={{ default: 'books.vertical', selected: 'books.vertical.fill' }} />
         <Label>Phrases</Label>
       </NativeTabs.Trigger>
+      {/* <NativeTabs.Trigger name="grammar">
+        <Icon sf={{ default: 'text.book.closed', selected: 'text.book.closed.fill' }} />
+        <Label>Grammar</Label>
+      </NativeTabs.Trigger> */}
       <NativeTabs.Trigger name="translate">
         <Icon sf={{ default: 'arrow.left.arrow.right', selected: 'arrow.left.arrow.right' }} />
         <Label>Translate</Label>
@@ -97,6 +101,14 @@ function ClassicTabLayout() {
           title: 'Phrases',
           headerShown: false,
           tabBarIcon: ({ color }) => <Feather name="book-open" size={22} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="grammar"
+        options={{
+          title: 'Grammar',
+          headerShown: false,
+          tabBarIcon: ({ color }) => <Feather name="edit-3" size={22} color={color} />,
         }}
       />
       <Tabs.Screen
